@@ -1,5 +1,5 @@
 {
-  "name": "snowfall-ascii",
+  "name": "claude-themes",
   "owner": { "name": "humanifying9" },
-  "plugins": [{ "name": "snowfall-ascii", "source": "./" }]
+  "plugins": [{ "name": "claude-themes", "source": "./" }]
 }
