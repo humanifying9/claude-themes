@@ -5,6 +5,7 @@ import { FIRE } from './fire-scene'
 import { FISH } from './fish-scene'
 import { RAIN } from './rain-scene'
 import { SPACE } from './space-scene'
+import { frame } from './strip'
 
 const SCENES = {
   snow: { label: 'Moonlit Snow', accent: '#8fb4ff', text: '#eef3ff', bubble: '#111522', edge: '#4a66a8' },
@@ -52,10 +53,16 @@ async function apply($: EngineInterface, name: Name) {
 }
 
 export const register: Register = (on) => {
+  // what the terminal strip is showing, and how far along its animation is
+  let shown: Name = 'snow'
+  let tick = 0
+  let isRunning = false
+
   on('session.start', async ($, e, next) => {
     const result = await next(e)
     await $.command.register({ name: 'scene', description: 'Switch the background: snow, fire, fish, rain or space' })
-    await apply($, known(await $.store.get('scene')))
+    shown = known(await $.store.get('scene'))
+    await apply($, shown)
     return result
   })
 
@@ -65,8 +72,35 @@ export const register: Register = (on) => {
     const next = NAMES[(NAMES.indexOf(current) + 1) % NAMES.length] ?? 'snow'
     const name = NAMES.find(n => asked !== '' && asked.startsWith(n)) ?? next
     await $.store.set('scene', name)
+    shown = name
     await apply($, name)
     return { text: `${SCENES[name].label} is on.` }
+  })
+
+  // terminals can't draw a backdrop, so they get a strip above the message box
+  on('ui.render', { component: 'AbovePrompt' }, ($, e, next) => {
+    if (e.surface !== 'terminal' || e.props.hasSurvey) return next(e)
+    if (!isRunning) {
+      isRunning = true
+      $.clock.every(150, () => {
+        tick += 1
+        $.ui.invalidate('ui.render')
+      })
+    }
+    const { Box, Text } = $.ui.resolve(e)
+    const rows = frame(shown, tick, e.props.bodyColumns, Math.min(6, e.props.maxRows))
+
+    return (
+      <Box flexDirection="column">
+        {rows.map(runs => (
+          <Text wrap="truncate">
+            {runs.map(([text, color]) => (
+              <Text color={color}>{text}</Text>
+            ))}
+          </Text>
+        ))}
+      </Box>
+    )
   })
 
   on('ui.render', { component: 'Backdrop' }, ($, e, next) => {
