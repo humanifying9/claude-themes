@@ -1,0 +1,5 @@
+{
+  "name": "snowfall-ascii",
+  "owner": { "name": "humanifying9" },
+  "plugins": [{ "name": "snowfall-ascii", "source": "./" }]
+}

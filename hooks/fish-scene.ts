@@ -1,0 +1,1 @@
+export const FISH = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 1000\" preserveAspectRatio=\"xMidYMax slice\"><rect width=\"1600\" height=\"1000\" fill=\"#000000\"/></svg>"
