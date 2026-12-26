@@ -37,7 +37,7 @@ const flakes = shapes(
       if (p.down > 0.5) push += exp(-abs(d - p.age * 420) / 30) * 70 * exp(-p.age * 2)
       at = vec2(at + away / d * push)
     }
-    const points = 7 + near * 9
+    const points = 5 + near * 6
     return { at: vec2(at / size * 2 - 1), size: points / px, a: vec4(floor(near * 4.99), 0.35 + near * 0.55, 0, 0) }
   },
   (s) => {

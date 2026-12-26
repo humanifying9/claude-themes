@@ -84,7 +84,7 @@ export function frame(name: string, tick: number, width: number, height: number)
     put(0, floor, ''.padEnd(width, '_ '), '#7f93c2')
     for (let i = 0; i < width / 4; i++) {
       const x = wrap(hash(i + 60) * width + Math.sin(tick * 0.08 + i) * 2, width)
-      put(x, wrap(tick * (0.12 + hash(i + 61) * 0.18) + hash(i + 62) * height, height), i % 3 ? '.' : '*', '#eef4ff')
+      put(x, wrap(tick * (0.12 + hash(i + 61) * 0.18) + hash(i + 62) * height, height), i % 3 ? '.' : '\u00b7', '#eef4ff')
     }
   }
 
