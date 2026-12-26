@@ -9,6 +9,6 @@ Then choose Add plugin.
 Or in a terminal, at the Claude Code prompt:
 
 ```
-/plugin install claude-themes --marketplace humanifying9/claude-themes
+/plugin install ascii-themes --marketplace humanifying9/claude-themes
 ```
 

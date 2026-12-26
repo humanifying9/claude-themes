@@ -1,5 +1,5 @@
 {
-  "name": "claude-themes",
+  "name": "ascii-themes",
   "owner": { "name": "humanifying9" },
-  "plugins": [{ "name": "claude-themes", "source": "./" }]
+  "plugins": [{ "name": "ascii-themes", "source": "./" }]
 }
